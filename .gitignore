@@ -1,0 +1,3 @@
+# Dataset local
+data/*.csv
+data/*.xlsx
