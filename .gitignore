@@ -1,3 +1,7 @@
 # Dataset local
 data/*.csv
 data/*.xlsx
+
+# Ambiente virtual
+.venv/
+venv/
