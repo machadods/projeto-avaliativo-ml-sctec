@@ -1,6 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
-
+import numpy as np
 
 def carregar_dados(caminho):
     df = pd.read_csv(caminho)
@@ -193,6 +193,51 @@ def analisar_variaveis_categoricas(df):
 
         plt.xticks(rotation=20) 
         plt.grid(axis="y", alpha=0.3)
+
+        plt.tight_layout()
+        plt.show()
+
+def analisar_correlacao(df):
+    correlacao = df.corr(numeric_only=True)
+
+    fig, ax = plt.subplots(figsize=(12, 10))
+
+    imagem = ax.imshow(
+        correlacao,
+        cmap="coolwarm",
+        vmin=-1,
+        vmax=1
+    )
+
+    ax.set_xticks(np.arange(len(correlacao.columns)))
+    ax.set_yticks(np.arange(len(correlacao.columns)))
+
+    ax.set_xticklabels(
+        correlacao.columns,
+        rotation=90,
+        fontsize=9
+    )
+
+    for i in range(len(correlacao.columns)):
+        for j in range(len(correlacao.columns)):
+
+            ax.text(
+                j,
+                i,
+                f"{correlacao.iloc[i, j]:.2f}",
+                ha="center",
+                va="center",
+                fontsize=7,
+                color="black"
+            )
+        cbar = plt.colorbar(imagem)
+        cbar.set_label("Correlação de Pearson")
+
+        plt.title(
+            "Mapa de Calro da Correlação entre Variáveis Numéricas",
+            fontsize=15,
+            pad=20
+        )
 
         plt.tight_layout()
         plt.show()
