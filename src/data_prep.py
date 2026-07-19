@@ -89,3 +89,32 @@ def visualizar_outliers(df, colunas):
     plt.suptitle("Boxplots - Identificação de Outliers", fontsize=15)
     plt.tight_layout()
     plt.show()
+
+
+def tratar_outliers_clipping(df, colunas, limite_inferior_pct=0.01, limite_superior_pct=0.99):
+    """
+    Aplica CLIPPING (limita valores extremos aos percentis 1% e 99%),
+    em vez de remover a linha inteira. Preserva o cliente como registro
+    válido, mas reduz a distorção causada no cálculo de distâncias do KNN.
+    A Árvore de Decisão não precisa desse tratamento (é robusta a outliers).
+    """
+    df_tratado = df.copy()
+
+    print("Tratamento de outliers por CLIPPING (percentis 1% e 99%):\n")
+
+    for coluna in colunas:
+        limite_inf = df_tratado[coluna].quantile(limite_inferior_pct)
+        limite_sup = df_tratado[coluna].quantile(limite_superior_pct)
+
+        min_antes = df_tratado[coluna].min()
+        max_antes = df_tratado[coluna].max()
+
+        df_tratado[coluna] = df_tratado[coluna].clip(lower=limite_inf, upper=limite_sup)
+
+        print(
+            f"- {coluna}: min {min_antes:.2f} -> {df_tratado[coluna].min():.2f} | "
+            f"max {max_antes:.2f} -> {df_tratado[coluna].max():.2f} "
+            f"(limites: [{limite_inf:.2f}, {limite_sup:.2f}])"
+        )
+
+    return df_tratado
