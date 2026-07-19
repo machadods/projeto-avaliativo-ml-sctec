@@ -30,3 +30,24 @@ def preparar_encoding(df):
     X = df_encoded.drop(columns=["Churn"])
 
     return X, y
+
+
+def dividir_treino_teste(X, y, test_size=0.20, random_state=42):
+    """
+    Split estratificado: mantém a mesma proporção de Churn (83%/17%)
+    tanto no treino quanto no teste.
+    """
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y,
+        test_size=test_size,
+        stratify=y,
+        random_state=random_state,
+    )
+
+    print("Proporção de Churn no treino:")
+    print(y_train.value_counts(normalize=True).round(4) * 100)
+
+    print("\nProporção de Churn no teste:")
+    print(y_test.value_counts(normalize=True).round(4) * 100)
+
+    return X_train, X_test, y_train, y_test
