@@ -36,3 +36,35 @@ def tratar_nulos(df, colunas):
     print(f"\nTotal de nulos restantes nessas colunas: {nulos_restantes}")
 
     return df_tratado
+
+
+def consolidar_categorias(df):
+    """
+    Unifica categorias que representam o mesmo conceito mas estão
+    escritas de forma diferente (achado da Fase 1).
+    """
+    df_tratado = df.copy()
+
+    mapa_pagamento = {
+        "CC": "Credit Card",
+        "COD": "Cash on Delivery",
+    }
+
+    mapa_categoria_pedido = {
+        "Mobile": "Mobile Phone",
+    }
+
+    print("ANTES - PreferredPaymentMode:")
+    print(df_tratado["PreferredPaymentMode"].value_counts())
+    print("\nANTES - PreferedOrderCat:")
+    print(df_tratado["PreferedOrderCat"].value_counts())
+
+    df_tratado["PreferredPaymentMode"] = df_tratado["PreferredPaymentMode"].replace(mapa_pagamento)
+    df_tratado["PreferedOrderCat"] = df_tratado["PreferedOrderCat"].replace(mapa_categoria_pedido)
+
+    print("\nDEPOIS - PreferredPaymentMode:")
+    print(df_tratado["PreferredPaymentMode"].value_counts())
+    print("\nDEPOIS - PreferedOrderCat:")
+    print(df_tratado["PreferedOrderCat"].value_counts())
+
+    return df_tratado
