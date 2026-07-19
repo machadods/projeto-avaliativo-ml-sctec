@@ -118,3 +118,15 @@ def tratar_outliers_clipping(df, colunas, limite_inferior_pct=0.01, limite_super
         )
 
     return df_tratado
+
+
+def validar_limpeza(df, colunas_nulos):
+    print("Checklist final de validação da Fase 2:\n")
+
+    duplicados = df.duplicated().sum()
+    print(f"- Duplicados: {duplicados}  {'OK' if duplicados == 0 else 'PENDENTE'}")
+
+    nulos = df[colunas_nulos].isnull().sum().sum()
+    print(f"- Nulos nas colunas tratadas: {nulos}  {'OK' if nulos == 0 else 'PENDENTE'}")
+
+    print(f"- Dimensão final da base: {df.shape}")
