@@ -56,3 +56,32 @@ def testar_arvore(X_train, y_train, X_test, y_test, valores_depth):
     df_resultados =  pd.DataFrame(resultados)
     print(df_resultados.round(4))
     return df_resultados
+
+
+def plotar_overfitting(df_resultados, eixo_x, titulo):
+    """
+    Plota treino x teste lado a lado. Quando a linha de treino sobe
+    e a de teste estagna ou cai, é o sinal visual clássico de overfitting.
+    """
+
+    fig, axes = plt.subplots(1,2, figsize=(14, 5))
+
+    axes[0].plot(df_resultados[eixo_x].astype(str), df_resultados["acc_treino"],marker="o", label="Treino")
+    axes[0].plot(df_resultados[eixo_x].astype(str), df_resultados["acc_teste"], marker="o", label="Teste")
+    axes[0].set_title(f"Acurácia - {titulo}")
+    axes[0].set_xlabel(eixo_x)
+    axes[0].set_ylabel("Acurácia")
+    axes[0].legend()
+    axes[0].grid(alpha=0.3)
+
+    axes[1].plot(df_resultados[eixo_x].astype(str), df_resultados["f1_treino"], marker="o", label="Treino")
+    axes[1].plot(df_resultados[eixo_x].astype(str), df_resultados["f1_teste"], marker="o", label="Teste")
+    axes[1].set_title(f"F1-Score (classe Churn) - {titulo}")
+    axes[1].set_xlabel(eixo_x)
+    axes[1].set_ylabel("F1-score")
+    axes[1].legend()
+    axes[1].grid(alpha=0.3)
+
+
+    plt.tight_layout()
+    plt.show()
