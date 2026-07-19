@@ -51,3 +51,22 @@ def dividir_treino_teste(X, y, test_size=0.20, random_state=42):
     print(y_test.value_counts(normalize=True).round(4) * 100)
 
     return X_train, X_test, y_train, y_test
+
+
+def balancear_treino(X_train, y_train, random_state=42):
+    """
+    Aplica SMOTE (Synthetic Minority Oversampling) SOMENTE no treino.
+    Regra de ouro: nunca balancear o teste, senão o teste deixa de
+    representar a realidade e passamos a "vazar" informação sintética
+    para a avaliação do modelo.
+    """
+    print("Distribuição ANTES do SMOTE (treino):")
+    print(y_train.value_counts())
+
+    smote = SMOTE(random_state=random_state)
+    X_train_bal, y_train_bal = smote.fit_resample(X_train, y_train)
+
+    print("\nDistribuição DEPOIS do SMOTE (treino):")
+    print(y_train_bal.value_counts())
+
+    return X_train_bal, y_train_bal
