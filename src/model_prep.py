@@ -1,0 +1,32 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from imblearn.over_sampling import SMOTE
+
+
+def preparar_encoding(df):
+    """
+    Remove CustomerID (não é preditor, é apenas identificador) e aplica
+    One-Hot Encoding nas colunas categóricas nominais. Retorna X (preditoras)
+    e y (alvo) já separados.
+    """
+    df_modelo = df.drop(columns=["CustomerID"])
+
+    colunas_categoricas = [
+        "PreferredLoginDevice",
+        "PreferredPaymentMode",
+        "Gender",
+        "PreferedOrderCat",
+        "MaritalStatus",
+    ]
+
+    print(f"Colunas antes do encoding: {df_modelo.shape[1]}")
+
+    df_encoded = pd.get_dummies(df_modelo, columns=colunas_categoricas, drop_first=True)
+
+    print(f"Colunas depois do encoding: {df_encoded.shape[1]}")
+
+    y = df_encoded["Churn"]
+    X = df_encoded.drop(columns=["Churn"])
+
+    return X, y
