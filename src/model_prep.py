@@ -70,3 +70,31 @@ def balancear_treino(X_train, y_train, random_state=42):
     print(y_train_bal.value_counts())
 
     return X_train_bal, y_train_bal
+
+
+def escalonar_para_knn(X_train_bal, X_test, colunas_continuas):
+    """
+    StandardScaler EXCLUSIVO para o KNN. fit_transform no treino já
+    balanceado, transform (sem re-ajustar) no teste — assim o teste
+    nunca influencia o cálculo de média/desvio-padrão do scaler,
+    evitando vazamento de dados.
+
+    As colunas de One-Hot Encoding (0/1) e o alvo não entram aqui.
+    A Árvore de Decisão vai usar X_train_bal / X_test originais,
+    sem nenhuma dessas transformações.
+    """
+    scaler = StandardScaler()
+
+    X_train_knn = X_train_bal.copy()
+    X_test_knn = X_test.copy()
+
+    X_train_knn[colunas_continuas] = scaler.fit_transform(X_train_bal[colunas_continuas])
+    X_test_knn[colunas_continuas] = scaler.transform(X_test[colunas_continuas])
+
+    print("Exemplo de escala ANTES (treino balanceado):")
+    print(X_train_bal[colunas_continuas].describe().loc[["mean", "std"]].round(2))
+
+    print("\nExemplo de escala DEPOIS (treino balanceado):")
+    print(X_train_knn[colunas_continuas].describe().loc[["mean", "std"]].round(2))
+
+    return X_train_knn, X_test_knn
