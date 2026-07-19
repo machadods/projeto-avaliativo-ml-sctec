@@ -68,3 +68,24 @@ def consolidar_categorias(df):
     print(df_tratado["PreferedOrderCat"].value_counts())
 
     return df_tratado
+
+
+def visualizar_outliers(df, colunas):
+    """
+    Boxplot para confirmar visualmente os outliers já sugeridos
+    pelo .describe() na Fase 1.
+    """
+    fig, axes = plt.subplots(1, len(colunas), figsize=(6 * len(colunas), 6))
+
+    if len(colunas) == 1:
+        axes = [axes]
+
+    for ax, coluna in zip(axes, colunas):
+        ax.boxplot(df[coluna].dropna(), vert=True)
+        ax.set_title(coluna, fontsize=13)
+        ax.set_ylabel("Valor")
+        ax.grid(alpha=0.3)
+
+    plt.suptitle("Boxplots - Identificação de Outliers", fontsize=15)
+    plt.tight_layout()
+    plt.show()
