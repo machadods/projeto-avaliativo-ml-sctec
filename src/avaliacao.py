@@ -18,3 +18,8 @@ def treinar_modelos_finais(X_train_knn, X_test_knn, X_train_bal, X_test, y_train
     pred_arvore = arvore_final.predict(X_test)
 
     return knn_final, pred_knn, arvore_final, pred_arvore
+
+
+def relatorio_classificacao(y_test, pred, nome_modelo):
+    print(f"Classification Report - {nome_modelo}\n")
+    print(classification_report(y_test, pred, target_names=["Não Churn", "Churn"]))
