@@ -45,3 +45,22 @@ def criar_cashback_por_pedido(df):
     print(df_novo["cashback_por_pedido"].describe())
 
     return df_novo
+
+
+def visualizar_cashback_por_pedido(df):
+    fig, ax = plt.subplots(figsize=(10, 6))
+
+    ax.hist(
+        df["cashback_por_pedido"],
+        bins=30,
+        edgecolor="black",
+        alpha=0.75,
+    )
+
+    ax.set_title("Distribuição de cashback_por_pedido", fontsize=15)
+    ax.set_xlabel("Cashback por pedido")
+    ax.set_ylabel("Frequência")
+    ax.grid(alpha=0.3)
+
+    plt.tight_layout()
+    plt.show()
