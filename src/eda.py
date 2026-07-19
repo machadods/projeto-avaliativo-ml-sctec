@@ -161,7 +161,7 @@ def analisar_variaveis_categoricas(df):
         })
 
         print(f"\nDistribuição de {coluna}")
-        display("resumo")
+        display(resumo)
 
         fig, ax = plt.subplots(figsize=(12,10))
 
@@ -218,6 +218,11 @@ def analisar_correlacao(df):
         fontsize=9
     )
 
+    ax.set_yticklabels(
+        correlacao.columns,
+        fontsize=9
+    )
+
     for i in range(len(correlacao.columns)):
         for j in range(len(correlacao.columns)):
 
@@ -230,14 +235,14 @@ def analisar_correlacao(df):
                 fontsize=7,
                 color="black"
             )
-        cbar = plt.colorbar(imagem)
-        cbar.set_label("Correlação de Pearson")
+    cbar = plt.colorbar(imagem)
+    cbar.set_label("Correlação de Pearson")
 
-        plt.title(
-            "Mapa de Calro da Correlação entre Variáveis Numéricas",
-            fontsize=15,
-            pad=20
-        )
+    plt.title(
+        "Mapa de Calor da Correlação entre Variáveis Numéricas",
+        fontsize=15,
+        pad=20
+    )
 
-        plt.tight_layout()
-        plt.show()
+    plt.tight_layout()
+    plt.show()
