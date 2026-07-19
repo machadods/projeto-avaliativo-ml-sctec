@@ -30,3 +30,29 @@ def testar_knn(X_train, y_train, X_test, y_test, valores_k):
     df_resultados= pd.DataFrame(resultados)
     print(df_resultados.round(4))
     return df_resultados
+
+def testar_arvore(X_train, y_train, X_test, y_test, valores_depth):
+    """
+    Mesma lógica do KNN, mas variando max_depth da Árvore de Decisão.
+    None = sem limite de profundidade (caso clássico de overfitting extremo).
+    """
+    resultados = []
+
+    for depth in valores_depth:
+        modelo = DecisionTreeClassifier(max_depth=depth, random_state=42)
+        modelo.fit(X_train, y_train)
+
+        pred_train = modelo.predict(X_train)
+        pred_test = modelo.predict(X_test)
+
+        resultados.append({
+            "max_depth": depth if  depth is not None else "None",
+            "acc_treino": accuracy_score(y_train, pred_train),
+            "acc_teste": accuracy_score(y_test, pred_test),
+            "f1_treino": f1_score(y_train, pred_train),
+            "f1_teste": f1_score(y_test, pred_test),
+        })
+
+    df_resultados =  pd.DataFrame(resultados)
+    print(df_resultados.round(4))
+    return df_resultados
